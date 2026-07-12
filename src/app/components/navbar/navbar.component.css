@@ -1,0 +1,13 @@
+.nav-link {
+  font-weight: 500;
+}
+
+/* Resalta el enlace de la vista activa */
+.nav-link.active {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.navbar-brand {
+  font-size: 1.3rem;
+}

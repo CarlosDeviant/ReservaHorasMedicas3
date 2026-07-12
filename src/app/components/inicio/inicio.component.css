@@ -1,0 +1,67 @@
+.login-wrapper {
+  min-height: 60vh;
+}
+
+.carrusel-img {
+  height: 320px;
+  object-fit: cover;
+  filter: brightness(0.85);
+}
+
+.carousel-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-caption {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: left;
+  padding: 3rem 1.5rem 1.25rem;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+.carousel-caption h5 {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.carousel-caption p {
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 0;
+  font-size: 0.95rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 576px) {
+  .carrusel-img {
+    height: 220px;
+  }
+
+  .carousel-caption {
+    padding: 1.75rem 1rem 0.75rem;
+  }
+
+  .carousel-caption h5 {
+    font-size: 1rem;
+  }
+
+  .carousel-caption p {
+    font-size: 0.8rem;
+  }
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  border: none;
+  border-radius: 16px;
+}
+
+.login-icono {
+  font-size: 3rem;
+  line-height: 1;
+}

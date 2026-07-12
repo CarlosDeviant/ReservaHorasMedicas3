@@ -1,0 +1,45 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <!-- Marca / logo -->
+    <a class="navbar-brand fw-bold" routerLink="/">
+      🩺 Clínica Salud+
+    </a>
+
+    <!-- Botón hamburguesa (responsive) -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#menuNav"
+      aria-controls="menuNav"
+      aria-expanded="false"
+      aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Enlaces de navegación -->
+    <div class="collapse navbar-collapse" id="menuNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+        </li>
+
+        <li class="nav-item" *ngIf="logueado">
+          <a class="nav-link" routerLink="/reserva" routerLinkActive="active">Reservar Hora</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about" routerLinkActive="active">Sobre Nosotros</a>
+        </li>
+
+        <li class="nav-item" *ngIf="logueado">
+          <button class="btn btn-outline-light btn-sm ms-lg-3 mt-2 mt-lg-0"
+                  (click)="cerrarSesion()">
+            Cerrar sesión
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

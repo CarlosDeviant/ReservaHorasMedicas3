@@ -1,0 +1,5 @@
+/* Estilos propios del componente Reserva */
+.card-header h4,
+.card-header h5 {
+  font-weight: 600;
+}

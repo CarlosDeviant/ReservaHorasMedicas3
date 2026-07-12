@@ -1,0 +1,33 @@
+/* ====== Estilos globales - Tema Reserva Médica ====== */
+
+:root {
+  --medico-primario: #0d6efd;   /* Azul salud */
+  --medico-secundario: #20c997; /* Verde menta clínico */
+  --medico-fondo: #f0f6ff;      /* Fondo celeste muy suave */
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: var(--medico-fondo);
+  color: #1c2833;
+  min-height: 100vh;
+}
+
+/* Un pequeño detalle: los títulos principales en azul salud */
+h2 {
+  font-weight: 700;
+}
+
+/* Botón principal reutilizable con el color del tema */
+.btn-medico {
+  background-color: var(--medico-primario);
+  border-color: var(--medico-primario);
+  color: #fff;
+}
+
+.btn-medico:hover {
+  background-color: #0b5ed7;
+  border-color: #0b5ed7;
+  color: #fff;
+}

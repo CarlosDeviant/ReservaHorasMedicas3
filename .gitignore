@@ -1,0 +1,23 @@
+# Dependencias
+/node_modules
+
+# Compilados
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Angular cache
+.angular/cache
+.sass-cache/
+
+# Logs
+npm-debug.log
+yarn-error.log

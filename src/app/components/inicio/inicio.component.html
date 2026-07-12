@@ -1,0 +1,114 @@
+<!-- Carrusel de clínicas médicas -->
+<div id="carruselClinicas" class="carousel slide carousel-fade mb-4" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carruselClinicas" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carruselClinicas" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carruselClinicas" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=1200&h=450&fit=crop" class="d-block w-100 carrusel-img" alt="Recepción de clínica médica">
+      <div class="carousel-caption">
+        <h5>Atención cercana y profesional</h5>
+        <p>Nuestras clínicas cuentan con especialistas listos para atenderte.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&h=450&fit=crop" class="d-block w-100 carrusel-img" alt="Sala de espera de clínica médica">
+      <div class="carousel-caption">
+        <h5>Instalaciones modernas</h5>
+        <p>Espacios cómodos pensados para tu bienestar.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?w=1200&h=450&fit=crop" class="d-block w-100 carrusel-img" alt="Equipo médico en clínica">
+      <div class="carousel-caption">
+        <h5>Equipo médico calificado</h5>
+        <p>Reserva tu hora con los mejores profesionales.</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carruselClinicas" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Anterior</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carruselClinicas" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Siguiente</span>
+  </button>
+</div>
+
+<div class="container d-flex justify-content-center align-items-center login-wrapper">
+  <div class="card shadow login-card">
+    <div class="card-body p-4">
+
+      <!-- Encabezado -->
+      <div class="text-center mb-4">
+        <div class="login-icono">🩺</div>
+        <h2 class="text-primary mt-2">Acceso Paciente</h2>
+        <p class="text-muted mb-0">Ingresa para reservar tu hora médica</p>
+      </div>
+
+      <!-- Formulario de login -->
+      <form #formLogin="ngForm" (ngSubmit)="login(formLogin)">
+
+        <!-- Usuario -->
+        <div class="mb-3">
+          <label class="form-label">Usuario</label>
+          <input
+            type="text"
+            class="form-control"
+            name="usuario"
+            [(ngModel)]="usuario"
+            required
+            #usuarioRef="ngModel"
+            [class.is-invalid]="usuarioRef.invalid && usuarioRef.touched"
+            placeholder="Ej: paciente">
+          <div *ngIf="usuarioRef.invalid && usuarioRef.touched" class="text-danger">
+            <small>El usuario es obligatorio</small>
+          </div>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="mb-3">
+          <label class="form-label">Contraseña</label>
+          <input
+            type="password"
+            class="form-control"
+            name="password"
+            [(ngModel)]="password"
+            required
+            minlength="4"
+            #passRef="ngModel"
+            [class.is-invalid]="passRef.invalid && passRef.touched"
+            placeholder="••••">
+          <div *ngIf="passRef.invalid && passRef.touched" class="text-danger">
+            <small *ngIf="passRef.errors?.['required']">La contraseña es obligatoria</small>
+            <small *ngIf="passRef.errors?.['minlength']">Mínimo 4 caracteres</small>
+          </div>
+        </div>
+
+        <!-- Botón -->
+        <button
+          type="submit"
+          class="btn btn-primary w-100"
+          [disabled]="formLogin.invalid">
+          Ingresar
+        </button>
+      </form>
+
+      <!-- Mensaje de error de credenciales -->
+      <div *ngIf="error" class="alert alert-danger mt-3 mb-0 text-center py-2">
+        Usuario o contraseña incorrectos
+      </div>
+
+      <!-- Ayuda para la demo -->
+      <p class="text-center text-muted mt-3 mb-0">
+        <small>Demo → usuario: <strong>paciente</strong> / clave: <strong>1234</strong></small>
+      </p>
+
+    </div>
+  </div>
+</div>

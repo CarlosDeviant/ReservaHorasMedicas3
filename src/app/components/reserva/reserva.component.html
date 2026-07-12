@@ -1,0 +1,127 @@
+<div class="container my-5">
+
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+
+      <!-- ============ FORMULARIO DE RESERVA ============ -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">📅 Reserva de Hora Médica</h4>
+        </div>
+        <div class="card-body">
+          <form #formReserva="ngForm" (ngSubmit)="reservar(formReserva)">
+
+            <!-- Nombre -->
+            <div class="mb-3">
+              <label class="form-label">Nombre del paciente</label>
+              <input
+                type="text"
+                class="form-control"
+                name="nombre"
+                [(ngModel)]="nombre"
+                required
+                minlength="3"
+                #nombreRef="ngModel"
+                [class.is-invalid]="nombreRef.invalid && nombreRef.touched"
+                placeholder="Ej: Carlos Pérez">
+              <div *ngIf="nombreRef.invalid && nombreRef.touched" class="text-danger">
+                <small *ngIf="nombreRef.errors?.['required']">El nombre es obligatorio</small>
+                <small *ngIf="nombreRef.errors?.['minlength']">Mínimo 3 caracteres</small>
+              </div>
+            </div>
+
+            <!-- Especialidad -->
+            <div class="mb-3">
+              <label class="form-label">Especialidad</label>
+              <select
+                class="form-select"
+                name="especialidad"
+                [(ngModel)]="especialidad"
+                required
+                #espRef="ngModel"
+                [class.is-invalid]="espRef.invalid && espRef.touched">
+                <option value="" disabled selected>-- Selecciona una especialidad --</option>
+                <option *ngFor="let esp of especialidades" [value]="esp">{{ esp }}</option>
+              </select>
+              <div *ngIf="espRef.invalid && espRef.touched" class="text-danger">
+                <small>Debes seleccionar una especialidad</small>
+              </div>
+            </div>
+
+            <!-- Fecha -->
+            <div class="mb-3">
+              <label class="form-label">Fecha de la reserva</label>
+              <input
+                type="date"
+                class="form-control"
+                name="fecha"
+                [(ngModel)]="fecha"
+                required
+                [min]="fechaMinima"
+                #fechaRef="ngModel"
+                [class.is-invalid]="(fechaRef.invalid || fechaEsPasada) && fechaRef.touched">
+              <div *ngIf="(fechaRef.invalid || fechaEsPasada) && fechaRef.touched" class="text-danger">
+                <small *ngIf="fechaRef.errors?.['required']">La fecha es obligatoria</small>
+                <small *ngIf="fechaEsPasada">No puedes seleccionar una fecha pasada</small>
+              </div>
+            </div>
+
+            <!-- Botón -->
+            <button
+              type="submit"
+              class="btn btn-primary w-100"
+              [disabled]="formReserva.invalid || fechaEsPasada">
+              Reservar Hora
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ============ VISUALIZACIÓN DE RESERVAS ============ -->
+      <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+          <h5 class="mb-0">🗂️ Reservas Registradas</h5>
+        </div>
+        <div class="card-body">
+
+          <!-- Mensaje cuando no hay reservas -->
+          <p *ngIf="reservas.length === 0" class="text-muted text-center mb-0">
+            Aún no hay reservas registradas.
+          </p>
+
+          <!-- Tabla con las reservas guardadas -->
+          <div class="table-responsive" *ngIf="reservas.length > 0">
+            <table class="table table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>#</th>
+                  <th>Nombre</th>
+                  <th>Especialidad</th>
+                  <th>Fecha</th>
+                  <th class="text-center">Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let r of reservas; let i = index">
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ r.nombre }}</td>
+                  <td>
+                    <span class="badge bg-info text-dark">{{ r.especialidad }}</span>
+                  </td>
+                  <td>{{ r.fecha }}</td>
+                  <td class="text-center">
+                    <button class="btn btn-sm btn-outline-danger" (click)="eliminar(i)">
+                      Eliminar
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
