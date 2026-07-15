@@ -99,14 +99,14 @@ git checkout -b companero-about
 # ...hace cambios, luego:
 git add .
 git commit -m "Mejoras en el About"
-git push -u origin companero-about
+git push -u origin ivan-about
 ```
 
 ### 3. Hacer el merge a la rama principal
 ```bash
 git checkout main
 git merge carlos-login
-git merge companero-about
+git merge ivan-about
 git push origin main
 ```
 > También pueden hacer el merge mediante **Pull Requests** desde la web de GitHub.

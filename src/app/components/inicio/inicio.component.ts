@@ -1,3 +1,4 @@
+//importar herramientas de Angular necesarias 
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -20,6 +21,7 @@ export class InicioComponent {
   private readonly USUARIO_VALIDO = 'paciente';
   private readonly PASSWORD_VALIDO = '1234';
 
+  // Inyecta el servicio Router para poder cambiar de pantalla
   constructor(private router: Router) {}
 
   login(form: any) {
